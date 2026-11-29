@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="jZRbm5Nx-hxCpBe_Oxvt72sxsbHBL_Nm9oPXjsHQ5to" />
 
-    <!-- Yandex.Metrika: загружается ТОЛЬКО после согласия посетителя (sj_consent) — ОДИН счётчик, не дублировать -->
+    <!-- Аналитика (Яндекс.Метрика и Google Analytics G-776CQMJ4K7): загружается ТОЛЬКО после согласия посетителя (sj_consent) — по одному счётчику, не дублировать -->
     <script type="text/javascript">
         (function () {
             function sjLoadMetrika() {
@@ -17,24 +17,39 @@
                 })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106171221', 'ym');
                 ym(106171221, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
             }
+            function sjLoadGA() {
+                if (window.sjGaLoaded) { return; }
+                window.sjGaLoaded = true;
+                window.sjGtagLayer = window.sjGtagLayer || [];
+                window.gtag = function () { window.sjGtagLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', 'G-776CQMJ4K7');
+                var g = document.createElement('script');
+                g.async = true;
+                g.src = 'https://www.googletagmanager.com/gtag/js?id=G-776CQMJ4K7&l=sjGtagLayer';
+                document.head.appendChild(g);
+            }
             window.sjLoadMetrika = sjLoadMetrika;
+            window.sjLoadAnalytics = function () { sjLoadMetrika(); sjLoadGA(); };
             var v = null; try { v = localStorage.getItem('sj_consent_analytics'); } catch (e) {}
-            if (v === 'yes') sjLoadMetrika();
+            if (v === 'yes') window.sjLoadAnalytics();
         })();
     </script>
 
-    <!-- Цели Метрики: account.superjump.com -> register_click, getgosmile.io -> gosmile_click, Telegram/бот -> telegram_click -->
+    <!-- Цели Метрики и Google Analytics: account.superjump.com -> register_click, getgosmile.io -> gosmile_click, Telegram/бот -> telegram_click, инструкции GO SMILE -> gosmile_install_click -->
     <script>
     document.addEventListener('click', function (e) {
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof ym !== 'function') return;
+        if (!a || (typeof ym !== 'function' && typeof window.gtag !== 'function')) return;
         var h = a.href || '', goal = '';
         if (h.indexOf('account.superjump.com') > -1) goal = 'register_click';
         else if (h.indexOf('getgosmile.io') > -1) goal = 'gosmile_click';
         else if (h.indexOf('t.me/') > -1 || h.indexOf('puzzlebot') > -1) goal = 'telegram_click';
+        else if (h.indexOf('go-smile-ustanovka') > -1) goal = 'gosmile_install_click';
         if (!goal) return;
-        var type = h.indexOf('/landing/') > -1 ? 'course' : (h.indexOf('/register/') > -1 ? 'club' : 'other');
-        ym(106171221, 'reachGoal', goal, {path: location.pathname, type: type});
+        var type = goal === 'gosmile_install_click' ? (h.indexOf('android') > -1 ? 'android' : 'iphone') : (h.indexOf('/landing/') > -1 ? 'course' : (h.indexOf('/register/') > -1 ? 'club' : 'other'));
+        if (typeof ym === 'function') ym(106171221, 'reachGoal', goal, {path: location.pathname, type: type});
+        if (typeof window.gtag === 'function') window.gtag('event', goal, {page_path: location.pathname, link_type: type});
     }, true);
     </script>
 
@@ -87,9 +102,27 @@
     <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-tight mb-6">Энергия, ясное мышление<br class="hidden md:block"> и устойчивость к стрессу</h1>
     <p class="max-w-2xl mx-auto text-lg text-slate-600 mb-4">Статьи, практики и методика Super Jump: как менять привычки, возвращать силы и становиться лучше каждый день.</p>
     <p class="max-w-2xl mx-auto text-slate-500 mb-10 italic">Сегодня быть лучше, чем вчера! Улучшая себя, улучшаем мир!</p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
         <a href="/super-jump/o-metodike/" class="bg-blue-600 text-white font-black uppercase text-sm tracking-widest px-8 py-4 rounded-2xl hover:bg-blue-700 transition-colors">О методике Super Jump</a>
         <a href="#temy" class="border border-slate-300 font-black uppercase text-sm tracking-widest px-8 py-4 rounded-2xl hover:border-blue-600 hover:text-blue-600 transition-colors">Читать статьи</a>
+        <a href="#go-smile" class="bg-yellow-400 text-slate-900 font-black uppercase text-sm tracking-widest px-8 py-4 rounded-2xl hover:bg-yellow-300 transition-colors">Установить GO SMILE</a>
+    </div>
+</section>
+
+<section id="go-smile" class="max-w-6xl mx-auto px-5 pb-8">
+    <div class="bg-slate-900 rounded-[40px] p-8 md:p-14 text-white">
+        <div class="grid md:grid-cols-[minmax(0,1fr)_280px] gap-8 items-center">
+            <div>
+                <p class="text-xs font-black uppercase tracking-widest text-yellow-400 mb-4">Бесплатное приложение</p>
+                <h2 class="text-3xl md:text-4xl font-black tracking-tight mb-4">GO SMILE — трекер улыбок</h2>
+                <p class="text-slate-300 text-lg leading-relaxed max-w-xl">Приложение для ежедневного упражнения «200 улыбок». Выберите свой телефон и откройте пошаговую инструкцию по установке.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <a href="/blogs/blog/go-smile-ustanovka-na-android/" class="bg-yellow-400 text-slate-900 font-black uppercase text-sm tracking-widest px-8 py-4 rounded-2xl hover:bg-yellow-300 transition-colors text-center">Установить на Android</a>
+                <a href="/blogs/blog/go-smile-ustanovka-na-iphone/" class="bg-yellow-400 text-slate-900 font-black uppercase text-sm tracking-widest px-8 py-4 rounded-2xl hover:bg-yellow-300 transition-colors text-center">Установить на iPhone</a>
+            </div>
+        </div>
+        <p class="mt-6 text-xs text-slate-400">Ссылка на сайт приложения партнёрская, мы можем получать вознаграждение: <a href="https://getgosmile.io/r/81982" target="_blank" rel="noopener" class="underline hover:text-white">сайт GO SMILE</a>.</p>
     </div>
 </section>
 
@@ -201,7 +234,7 @@
 </footer>
 <div id="sj-consent" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:60" class="p-3 md:p-5">
     <div class="max-w-3xl mx-auto bg-white border border-slate-200 shadow-2xl rounded-3xl p-5 md:p-6 text-sm text-slate-700">
-        <p class="mb-4">Мы используем Яндекс.Метрику (cookie, IP-адрес и данные о действиях на сайте), чтобы понимать, какие материалы полезны. Без вашего согласия счётчик не загружается. Подробнее: <a href="/politika/" class="text-blue-600 underline">Политика</a> и <a href="/soglasie/" class="text-blue-600 underline">Согласие</a>.</p>
+        <p class="mb-4">Мы используем Яндекс.Метрику и Google Analytics (cookie, IP-адрес и данные о действиях на сайте), чтобы понимать, какие материалы полезны. Без вашего согласия счётчики не загружаются. Подробнее: <a href="/politika/" class="text-blue-600 underline">Политика</a> и <a href="/soglasie/" class="text-blue-600 underline">Согласие</a>.</p>
         <div class="flex flex-wrap gap-3">
             <button type="button" id="sj-consent-yes" class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-blue-700">Принять</button>
             <button type="button" id="sj-consent-no" class="border border-slate-300 font-bold px-6 py-3 rounded-xl hover:border-slate-500">Отклонить</button>
@@ -214,7 +247,7 @@
     function get() { try { return localStorage.getItem(K); } catch (e) { return null; } }
     function set(v) { try { localStorage.setItem(K, v); } catch (e) {} }
     if (!get()) box.hidden = false;
-    document.getElementById('sj-consent-yes').onclick = function () { set('yes'); box.hidden = true; if (window.sjLoadMetrika) window.sjLoadMetrika(); };
+    document.getElementById('sj-consent-yes').onclick = function () { set('yes'); box.hidden = true; if (window.sjLoadAnalytics) window.sjLoadAnalytics(); };
     document.getElementById('sj-consent-no').onclick = function () { set('no'); box.hidden = true; };
     document.getElementById('sj-cookie-settings').onclick = function (e) {
         e.preventDefault();
