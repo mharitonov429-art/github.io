@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="jZRbm5Nx-hxCpBe_Oxvt72sxsbHBL_Nm9oPXjsHQ5to" />
 
-    <!-- Yandex.Metrika: загружается ТОЛЬКО после согласия посетителя (sj_consent) — ОДИН счётчик, не дублировать -->
+    <!-- Аналитика (Яндекс.Метрика и Google Analytics G-776CQMJ4K7): загружается ТОЛЬКО после согласия посетителя (sj_consent) — по одному счётчику, не дублировать -->
     <script type="text/javascript">
         (function () {
             function sjLoadMetrika() {
@@ -17,9 +17,22 @@
                 })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106171221', 'ym');
                 ym(106171221, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
             }
+            function sjLoadGA() {
+                if (window.sjGaLoaded) { return; }
+                window.sjGaLoaded = true;
+                window.sjGtagLayer = window.sjGtagLayer || [];
+                window.gtag = function () { window.sjGtagLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', 'G-776CQMJ4K7');
+                var g = document.createElement('script');
+                g.async = true;
+                g.src = 'https://www.googletagmanager.com/gtag/js?id=G-776CQMJ4K7&l=sjGtagLayer';
+                document.head.appendChild(g);
+            }
             window.sjLoadMetrika = sjLoadMetrika;
+            window.sjLoadAnalytics = function () { sjLoadMetrika(); sjLoadGA(); };
             var v = null; try { v = localStorage.getItem('sj_consent_analytics'); } catch (e) {}
-            if (v === 'yes') sjLoadMetrika();
+            if (v === 'yes') window.sjLoadAnalytics();
         })();
     </script>
 
@@ -27,14 +40,15 @@
     <script>
     document.addEventListener('click', function (e) {
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof ym !== 'function') return;
+        if (!a || (typeof ym !== 'function' && typeof window.gtag !== 'function')) return;
         var h = a.href || '', goal = '';
         if (h.indexOf('account.superjump.com') > -1) goal = 'register_click';
         else if (h.indexOf('getgosmile.io') > -1) goal = 'gosmile_click';
         else if (h.indexOf('t.me/') > -1 || h.indexOf('puzzlebot') > -1) goal = 'telegram_click';
         if (!goal) return;
         var type = h.indexOf('/landing/') > -1 ? 'course' : (h.indexOf('/register/') > -1 ? 'club' : 'other');
-        ym(106171221, 'reachGoal', goal, {path: location.pathname, type: type});
+        if (typeof ym === 'function') ym(106171221, 'reachGoal', goal, {path: location.pathname, type: type});
+        if (typeof window.gtag === 'function') window.gtag('event', goal, {page_path: location.pathname, link_type: type});
     }, true);
     </script>
 
@@ -85,24 +99,25 @@
     <nav class="text-sm text-slate-400 mb-8" aria-label="Хлебные крошки"><a href="/" class="hover:text-blue-600">Главная</a> <span class="mx-1">›</span> <span class="text-slate-700">Согласие на обработку персональных данных (cookie и аналитика)</span></nav>
     <h1 class="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-8">Согласие на обработку персональных данных (cookie и аналитика)</h1>
     <div class="prose prose-lg prose-slate max-w-none prose-a:text-blue-600">
-<p class="lead">Документ составлен по части 4 статьи 9 Федерального закона № 152-ФЗ «О персональных данных» и оформлен отдельно от Политики и других документов сайта. Редакция от 04.10.2026.</p>
+<p class="lead">Документ составлен по части 4 статьи 9 Федерального закона № 152-ФЗ «О персональных данных» и оформлен отдельно от Политики и других документов сайта. Редакция от 29.11.2026.</p>
 <h2>1. Кто обрабатывает данные</h2>
 <p><strong>Харитонов Матвей Васильевич</strong>, физическое лицо, плательщик налога на профессиональный доход (самозанятый), ИНН 022003091813.<br>
 Электронная почта: <a href="mailto:zames.78@mail.ru">zames.78@mail.ru</a><br>
 Телефон: <a href="tel:+79177464295">+7 917 746 42 95</a></p>
 <p>Почтовый адрес оператора: 452530, Республика Башкортостан, Дуванский район, с. Месягутово, ул. И. Усова, д. 18, кв. 1.</p>
 <h2>2. Цель</h2>
-<p>Статистика посещений и улучшение сайта https://intellectclubonline.ru/: понять, какие материалы полезны и что работает неудобно.</p>
+<p>Статистика посещений и улучшение сайта https://intellectclubonline.ru/ с помощью сервисов Яндекс.Метрика и Google Analytics: понять, какие материалы полезны и что работает неудобно.</p>
 <h2>3. Какие данные обрабатываются</h2>
-<p>IP-адрес; идентификатор в cookie; сведения о браузере, операционной системе, устройстве и экране; регион по IP; адреса просмотренных страниц и время; источник перехода; клики, прокрутка, движения мыши и запись сеанса. Имя, телефон, адрес и другие сведения, позволяющие установить личность, Сайт не запрашивает.</p>
+<p>IP-адрес; идентификатор в cookie; сведения о браузере, операционной системе, устройстве и экране; регион по IP; адреса просмотренных страниц и время; источник перехода; клики, прокрутка, движения мыши и запись сеанса (движения мыши и запись сеанса — только в Яндекс.Метрике). Имя, телефон, адрес и другие сведения, позволяющие установить личность, Сайт не запрашивает.</p>
 <h2>4. Действия и способ</h2>
 <p>Сбор, запись, систематизация, накопление, хранение, уточнение, использование, обезличивание, блокирование, удаление и уничтожение — с использованием средств автоматизации.</p>
 <h2>5. Кому поручена обработка</h2>
-<p>ООО «Яндекс», 119021, г. Москва, ул. Льва Толстого, д. 16 (сервис Яндекс.Метрика), по поручению Оператора в соответствии с ч. 3 ст. 6 Закона.</p>
+<p>1) ООО «Яндекс», 119021, г. Москва, ул. Льва Толстого, д. 16 (сервис Яндекс.Метрика), по поручению Оператора в соответствии с ч. 3 ст. 6 Закона.</p>
+<p>2) Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, США (сервис Google Analytics): статистика посещений. Это трансграничная передача персональных данных: они обрабатываются на серверах Google, в том числе за пределами России. Государство, на территории которого находится получатель, может не входить в перечень стран, обеспечивающих адекватную защиту прав субъектов персональных данных. Нажимая «Принять», вы соглашаетесь на такую передачу. Данные событий хранятся в Google Analytics 2 месяца.</p>
 <h2>6. Срок действия</h2>
 <p>С момента нажатия кнопки «Принять» в баннере cookie до отзыва согласия, но не дольше 12 месяцев.</p>
 <h2>7. Как дать и как отозвать</h2>
-<p>Согласие даётся нажатием кнопки «Принять» в баннере; до этого счётчик не загружается, и данные не собираются. Отозвать согласие можно в любой момент ссылкой «Настройки cookie» внизу страницы либо письмом на <a href="mailto:zames.78@mail.ru">zames.78@mail.ru</a>. После отзыва данные уничтожаются в течение 30 дней.</p>
+<p>Согласие даётся нажатием кнопки «Принять» в баннере и действует сразу для обоих сервисов; до этого счётчики Яндекс.Метрики и Google Analytics не загружаются, и данные не собираются. Отозвать согласие можно в любой момент ссылкой «Настройки cookie» внизу страницы либо письмом на <a href="mailto:zames.78@mail.ru">zames.78@mail.ru</a>. После отзыва данные уничтожаются в течение 30 дней.</p>
 <h2>8. Последствия отказа</h2>
 <p>Отказ не ограничивает доступ к материалам сайта: все страницы работают так же, но статистика не ведётся.</p>
 <p>Подробнее о порядке обработки — в <a href="/politika/">Политике</a>.</p>
@@ -134,7 +149,7 @@
 </footer>
 <div id="sj-consent" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:60" class="p-3 md:p-5">
     <div class="max-w-3xl mx-auto bg-white border border-slate-200 shadow-2xl rounded-3xl p-5 md:p-6 text-sm text-slate-700">
-        <p class="mb-4">Мы используем Яндекс.Метрику (cookie, IP-адрес и данные о действиях на сайте), чтобы понимать, какие материалы полезны. Без вашего согласия счётчик не загружается. Подробнее: <a href="/politika/" class="text-blue-600 underline">Политика</a> и <a href="/soglasie/" class="text-blue-600 underline">Согласие</a>.</p>
+        <p class="mb-4">Мы используем Яндекс.Метрику и Google Analytics (cookie, IP-адрес и данные о действиях на сайте), чтобы понимать, какие материалы полезны. Без вашего согласия счётчики не загружаются. Подробнее: <a href="/politika/" class="text-blue-600 underline">Политика</a> и <a href="/soglasie/" class="text-blue-600 underline">Согласие</a>.</p>
         <div class="flex flex-wrap gap-3">
             <button type="button" id="sj-consent-yes" class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-blue-700">Принять</button>
             <button type="button" id="sj-consent-no" class="border border-slate-300 font-bold px-6 py-3 rounded-xl hover:border-slate-500">Отклонить</button>
@@ -147,7 +162,7 @@
     function get() { try { return localStorage.getItem(K); } catch (e) { return null; } }
     function set(v) { try { localStorage.setItem(K, v); } catch (e) {} }
     if (!get()) box.hidden = false;
-    document.getElementById('sj-consent-yes').onclick = function () { set('yes'); box.hidden = true; if (window.sjLoadMetrika) window.sjLoadMetrika(); };
+    document.getElementById('sj-consent-yes').onclick = function () { set('yes'); box.hidden = true; if (window.sjLoadAnalytics) window.sjLoadAnalytics(); };
     document.getElementById('sj-consent-no').onclick = function () { set('no'); box.hidden = true; };
     document.getElementById('sj-cookie-settings').onclick = function (e) {
         e.preventDefault();
