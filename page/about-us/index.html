@@ -5,52 +5,180 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="jZRbm5Nx-hxCpBe_Oxvt72sxsbHBL_Nm9oPXjsHQ5to" />
 
-    <!-- Yandex.Metrika counter — ОДИН счётчик, не дублировать -->
+    <!-- Аналитика (Яндекс.Метрика и Google Analytics G-776CQMJ4K7): загружается ТОЛЬКО после согласия посетителя (sj_consent) — по одному счётчику, не дублировать -->
     <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106171221', 'ym');
-        ym(106171221, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+        (function () {
+            function sjLoadMetrika() {
+                (function(m,e,t,r,i,k,a){
+                    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                    m[i].l=1*new Date();
+                    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+                    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+                })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106171221', 'ym');
+                ym(106171221, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+            }
+            function sjLoadGA() {
+                if (window.sjGaLoaded) { return; }
+                window.sjGaLoaded = true;
+                window.sjGtagLayer = window.sjGtagLayer || [];
+                window.gtag = function () { window.sjGtagLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', 'G-776CQMJ4K7');
+                var g = document.createElement('script');
+                g.async = true;
+                g.src = 'https://www.googletagmanager.com/gtag/js?id=G-776CQMJ4K7&l=sjGtagLayer';
+                document.head.appendChild(g);
+            }
+            window.sjLoadMetrika = sjLoadMetrika;
+            window.sjLoadAnalytics = function () { sjLoadMetrika(); sjLoadGA(); };
+            var v = null; try { v = localStorage.getItem('sj_consent_analytics'); } catch (e) {}
+            if (v === 'yes') window.sjLoadAnalytics();
+        })();
     </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/106171221" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <!-- Цели Метрики: account.superjump.com -> register_click, getgosmile.io -> gosmile_click, Telegram/бот -> telegram_click -->
     <script>
     document.addEventListener('click', function (e) {
         var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-        if (!a || typeof ym !== 'function') return;
+        if (!a || (typeof ym !== 'function' && typeof window.gtag !== 'function')) return;
         var h = a.href || '', goal = '';
         if (h.indexOf('account.superjump.com') > -1) goal = 'register_click';
         else if (h.indexOf('getgosmile.io') > -1) goal = 'gosmile_click';
         else if (h.indexOf('t.me/') > -1 || h.indexOf('puzzlebot') > -1) goal = 'telegram_click';
         if (!goal) return;
         var type = h.indexOf('/landing/') > -1 ? 'course' : (h.indexOf('/register/') > -1 ? 'club' : 'other');
-        ym(106171221, 'reachGoal', goal, {path: location.pathname, type: type});
+        if (typeof ym === 'function') ym(106171221, 'reachGoal', goal, {path: location.pathname, type: type});
+        if (typeof window.gtag === 'function') window.gtag('event', goal, {page_path: location.pathname, link_type: type});
     }, true);
     </script>
 
-    <title>О нас — Интеллект-клуб Матвея Харитонова | Super Jump</title>
-    <meta name="description" content="Интеллект-клуб онлайн Матвея Харитонова: статьи, курс, практики и сообщество Super Jump для тех, кто хочет сегодня быть лучше, чем вчера.">
+    <title>О нас: Интеллект-клуб Матвея Харитонова | Super Jump</title>
+    <meta name="description" content="Матвей Харитонов, интеллект-тренер Super Jump (статус MASTER с 2024 года): кто ведёт Интеллект-клуб онлайн, чем мы занимаемся, документы и контакты.">
     <link rel="canonical" href="https://intellectclubonline.ru/page/about-us/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:site_name" content="Интеллект-клуб Super Jump">
-    <meta property="og:title" content="О нас — Интеллект-клуб Матвея Харитонова | Super Jump">
-    <meta property="og:description" content="Интеллект-клуб онлайн Матвея Харитонова: статьи, курс, практики и сообщество Super Jump для тех, кто хочет сегодня быть лучше, чем вчера.">
+    <meta property="og:title" content="О нас: Интеллект-клуб Матвея Харитонова">
+    <meta property="og:description" content="Матвей Харитонов, интеллект-тренер Super Jump (статус MASTER с 2024 года): кто ведёт Интеллект-клуб онлайн, чем мы занимаемся, документы и контакты.">
     <meta property="og:url" content="https://intellectclubonline.ru/page/about-us/">
-    <meta property="og:image" content="https://intellectclubonline.ru/img/matvey-kharitonov.jpg">
 
     <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
     </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://intellectclubonline.ru/page/about-us/",
+      "name": "О нас: Интеллект-клуб Матвея Харитонова",
+      "description": "Матвей Харитонов, интеллект-тренер Super Jump (статус MASTER с 2024 года): кто ведёт Интеллект-клуб онлайн, чем мы занимаемся, документы и контакты.",
+      "url": "https://intellectclubonline.ru/page/about-us/",
+      "inLanguage": "ru-RU",
+      "dateModified": "2026-11-29",
+      "mainEntity": {
+        "@id": "https://intellectclubonline.ru/#matvey"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://intellectclubonline.ru/#matvey",
+      "name": "Матвей Харитонов",
+      "jobTitle": "Интеллект-тренер Super Jump",
+      "url": "https://intellectclubonline.ru/page/about-us/",
+      "image": "https://intellectclubonline.ru/img/matvey-kharitonov.jpg",
+      "worksFor": {
+        "@id": "https://intellectclubonline.ru/#org"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Месягутово",
+        "addressRegion": "Республика Башкортостан",
+        "addressCountry": "RU"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Статус «MASTER Интеллект-тренер» Всемирной ассоциации интеллект-тренеров Super Jump",
+          "dateCreated": "2024-04-02"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Первый ранг SJ",
+          "dateCreated": "2024-10-21"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://intellectclubonline.ru/#org",
+      "name": "Интеллект-клуб Super Jump",
+      "url": "https://intellectclubonline.ru/",
+      "founder": {
+        "@id": "https://intellectclubonline.ru/#matvey"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://intellectclubonline.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "О нас",
+          "item": "https://intellectclubonline.ru/page/about-us/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Кто ведёт Интеллект-клуб онлайн Super Jump?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Клуб ведёт Матвей Харитонов, интеллект-тренер Super Jump (статус MASTER, 02.04.2024). Его мама, Татьяна Аркадьевна Харитонова, учитель математики со стажем 42 года работы в школе, тоже занимается в Super Jump с апреля 2025 года и самостоятельно ведёт приём для своих клиентов. Мы из Месягутово, Дуванский район, Республика Башкортостан, работаем онлайн."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Это официальный сайт Super Jump?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Сайт ведёт участник Всемирной ассоциации интеллект-тренеров Super Jump. Официальные материалы и условия смотрите в личном кабинете Super Jump и у ассоциации."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Заменяет ли методика врача или психолога?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Интеллект-тренер не лечит. Если тревога или подавленность держатся долго и мешают жить, обратитесь к врачу или психологу."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как записаться на курс или вступить в клуб?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Подробности о формате и условиях — на страницах «Как проходит курс» и «Интеллект-клуб». Если остались вопросы, напишите нам: контакты есть на странице «Контакты»."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 <header class="border-b border-slate-200 bg-white sticky top-0 z-40">
@@ -66,13 +194,13 @@
                 <div class="hidden group-hover:block absolute left-0 top-full w-72 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 font-medium"><a href="/energiya/" class="block px-4 py-2 hover:bg-slate-50 hover:text-blue-600">Энергия</a><a href="/mozg-i-myshlenie/" class="block px-4 py-2 hover:bg-slate-50 hover:text-blue-600">Мозг и мышление</a><a href="/stress-i-emotsii/" class="block px-4 py-2 hover:bg-slate-50 hover:text-blue-600">Стресс и эмоциональное состояние</a><a href="/samorazvitie/" class="block px-4 py-2 hover:bg-slate-50 hover:text-blue-600">Саморазвитие</a><a href="/otnosheniya/" class="block px-4 py-2 hover:bg-slate-50 hover:text-blue-600">Отношения</a><a href="/liderstvo/" class="block px-4 py-2 hover:bg-slate-50 hover:text-blue-600">Лидерство</a><a href="/smysl-i-filosofiya/" class="block px-4 py-2 hover:bg-slate-50 hover:text-blue-600">Смысл и философия</a><a href="/son/" class="block px-4 py-2 hover:bg-slate-50 hover:text-blue-600">Сон</a></div>
             </div>
             <a href="/blogs/blog/" class="hover:text-blue-600">Блог</a>
-            <a href="/o-nas/" class="hover:text-blue-600">О нас</a>
+            <a href="/page/about-us/" class="hover:text-blue-600">О нас</a>
             <a href="/kontakty/" class="hover:text-blue-600">Контакты</a>
             <a href="https://account.superjump.com/register/81982" target="_blank" rel="noopener" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl hover:bg-blue-700 transition-colors">Начать</a>
         </nav>
         <details class="md:hidden relative">
             <summary class="list-none cursor-pointer px-3 py-2 rounded-lg border border-slate-200 text-sm font-bold">Меню</summary>
-            <div class="absolute right-0 mt-2 w-72 max-h-[80vh] overflow-auto bg-white border border-slate-200 rounded-2xl shadow-xl p-4 text-sm"><a href="/super-jump/" class="block py-2 font-black">Super Jump</a><a href="/super-jump/o-metodike/" class="block py-1.5 pl-4 text-slate-600">О методике</a><a href="/super-jump/kak-prohodit-kurs/" class="block py-1.5 pl-4 text-slate-600">Как проходит курс</a><a href="/super-jump/intellekt-klub/" class="block py-1.5 pl-4 text-slate-600">Интеллект-клуб</a><a href="/super-jump/intellekt-trener/" class="block py-1.5 pl-4 text-slate-600">Интеллект-тренер</a><div class="py-2 font-black">Темы</div><a href="/energiya/" class="block py-1.5 pl-4 text-slate-600">Энергия</a><a href="/mozg-i-myshlenie/" class="block py-1.5 pl-4 text-slate-600">Мозг и мышление</a><a href="/stress-i-emotsii/" class="block py-1.5 pl-4 text-slate-600">Стресс и эмоциональное состояние</a><a href="/samorazvitie/" class="block py-1.5 pl-4 text-slate-600">Саморазвитие</a><a href="/otnosheniya/" class="block py-1.5 pl-4 text-slate-600">Отношения</a><a href="/liderstvo/" class="block py-1.5 pl-4 text-slate-600">Лидерство</a><a href="/smysl-i-filosofiya/" class="block py-1.5 pl-4 text-slate-600">Смысл и философия</a><a href="/son/" class="block py-1.5 pl-4 text-slate-600">Сон</a><a href="/blogs/blog/" class="block py-2 font-black">Блог</a><a href="/o-nas/" class="block py-2 font-black">О нас</a><a href="/kontakty/" class="block py-2 font-black">Контакты</a>
+            <div class="absolute right-0 mt-2 w-72 max-h-[80vh] overflow-auto bg-white border border-slate-200 rounded-2xl shadow-xl p-4 text-sm"><a href="/super-jump/" class="block py-2 font-black">Super Jump</a><a href="/super-jump/o-metodike/" class="block py-1.5 pl-4 text-slate-600">О методике</a><a href="/super-jump/kak-prohodit-kurs/" class="block py-1.5 pl-4 text-slate-600">Как проходит курс</a><a href="/super-jump/intellekt-klub/" class="block py-1.5 pl-4 text-slate-600">Интеллект-клуб</a><a href="/super-jump/intellekt-trener/" class="block py-1.5 pl-4 text-slate-600">Интеллект-тренер</a><div class="py-2 font-black">Темы</div><a href="/energiya/" class="block py-1.5 pl-4 text-slate-600">Энергия</a><a href="/mozg-i-myshlenie/" class="block py-1.5 pl-4 text-slate-600">Мозг и мышление</a><a href="/stress-i-emotsii/" class="block py-1.5 pl-4 text-slate-600">Стресс и эмоциональное состояние</a><a href="/samorazvitie/" class="block py-1.5 pl-4 text-slate-600">Саморазвитие</a><a href="/otnosheniya/" class="block py-1.5 pl-4 text-slate-600">Отношения</a><a href="/liderstvo/" class="block py-1.5 pl-4 text-slate-600">Лидерство</a><a href="/smysl-i-filosofiya/" class="block py-1.5 pl-4 text-slate-600">Смысл и философия</a><a href="/son/" class="block py-1.5 pl-4 text-slate-600">Сон</a><a href="/blogs/blog/" class="block py-2 font-black">Блог</a><a href="/page/about-us/" class="block py-2 font-black">О нас</a><a href="/kontakty/" class="block py-2 font-black">Контакты</a>
                 <a href="https://account.superjump.com/register/81982" target="_blank" rel="noopener" class="block mt-3 text-center bg-blue-600 text-white font-bold py-3 rounded-xl">Начать</a>
             </div>
         </details>
@@ -80,37 +208,110 @@
 </header>
 <main class="max-w-3xl mx-auto px-5 pt-12">
     <nav class="text-sm text-slate-400 mb-8" aria-label="Хлебные крошки"><a href="/" class="hover:text-blue-600">Главная</a> <span class="mx-1">›</span> <span class="text-slate-700">О нас</span></nav>
-    <h1 class="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-8">О нас</h1>
+    <article>
+    <h1 class="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4">О нас: Интеллект-клуб Матвея Харитонова</h1>
+    <p class="text-sm text-slate-400 mb-10">Обновлено 29.11.2026</p>
     <div class="prose prose-lg prose-slate max-w-none prose-a:text-blue-600">
-<figure class="not-prose float-right ml-6 mb-4 w-40 md:w-56">
-<img src="/img/matvey-kharitonov.jpg" alt="Матвей Харитонов, основатель Интеллект-клуба онлайн Super Jump" width="560" height="1003" class="rounded-3xl w-full h-auto" loading="lazy">
-<figcaption class="text-xs text-slate-500 mt-2">Матвей Харитонов, основатель клуба</figcaption>
-</figure>
-<p class="lead">Мы — Интеллект-клуб онлайн Матвея Харитонова: сообщество людей, которые учатся быть лучше каждый день — больше энергии, яснее мышление, спокойнее реакция на стресс.</p>
-<h2>Клуб и ассоциация Super Jump</h2>
-<p>Super Jump объединяет интеллект-клубы в одну ассоциацию: у каждого интеллект-тренера свой клуб, а методика общая. Этот сайт — клуб Матвея Харитонова.</p>
-<h2>Во что мы верим</h2>
-<p>Наш девиз: «Сегодня быть лучше, чем вчера!» Наша миссия: «Улучшая себя, улучшаем мир!» Мы убеждены, что перемены начинаются с небольших ежедневных практик, а не с громких обещаний, и что в окружении людей, которые тоже растут, держать ритм намного легче.</p>
-<h2>Чем мы занимаемся</h2>
-<p>На сайте мы публикуем статьи по темам <a href="/energiya/">энергии</a>, <a href="/mozg-i-myshlenie/">мозга и мышления</a>, <a href="/stress-i-emotsii/">стресса и эмоционального состояния</a>, <a href="/samorazvitie/">саморазвития</a>, <a href="/otnosheniya/">отношений</a>, <a href="/liderstvo/">лидерства</a>, <a href="/smysl-i-filosofiya/">смысла и философии</a> и <a href="/son/">сна</a>.</p>
-<p>Кроме статей мы рассказываем о методике Super Jump: это <a href="/super-jump/kak-prohodit-kurs/">онлайн-курс</a>, <a href="/super-jump/intellekt-klub/">Интеллект-клуб онлайн</a>, медитации (Healthy Sleep, Anti-Stress, Energy), бесплатная смехо-практика, трекер улыбок <a href="https://getgosmile.io/r/81982" target="_blank" rel="noopener">GO SMILE</a> и направление <a href="/super-jump/intellekt-trener/">интеллект-тренера</a>.</p>
-<h2>Чего мы не делаем</h2>
-<p>Мы не оказываем медицинскую помощь, не ставим диагнозов и не обещаем конкретного результата: все материалы сайта носят информационный характер и не заменяют консультацию врача или психолога. Если тревога или подавленность держатся долго и мешают жить, обратитесь к специалисту.</p>
-<h2>Как с нами связаться</h2>
-<p>Способы связи — на странице <a href="/kontakty/">«Контакты»</a>. Если вы только знакомитесь с проектом, начните с раздела <a href="/super-jump/o-metodike/">«О методике»</a> или посмотрите короткие видео в <a href="https://cp.puzzlebot.top/LbldJjCbn7WEBU" target="_blank" rel="noopener">Telegram-боте</a>.</p>
-<!-- TODO: добавить краткую биографию основателя — только то, что вы готовы публиковать -->
+<p class="lead">Интеллект-клуб онлайн Super Jump ведёт Матвей Харитонов, интеллект-тренер Super Jump со статусом MASTER (присвоен 02.04.2024). Мы из Месягутово (Дуванский район, Республика Башкортостан) и работаем онлайн: проводим курсы по методике Super Jump в мини-группах, поддерживаем участников клуба и пишем на этом сайте о том, как возвращать энергию, тренировать мышление и справляться со стрессом.</p>
+<h2>Кто ведёт клуб</h2>
     </div>
-    <div class="mt-16 bg-blue-600 rounded-[40px] p-10 md:p-16 text-center text-white shadow-2xl shadow-blue-200">
-    <h3 class="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tight">ИЗМЕНИТЬ ЖИЗНЬ</h3>
-    <a href="https://account.superjump.com/register/81982"
-       target="_blank" rel="noopener"
-       class="inline-block bg-white text-blue-600 font-black text-xl py-6 px-12 rounded-2xl hover:bg-slate-100 transition-all transform hover:scale-105 shadow-xl uppercase tracking-widest">
-        ИЗМЕНИТЬ ЖИЗНЬ
-    </a>
-    <p class="mt-6 text-blue-100 font-medium">
-        В каталоге продуктов выберите: <span class="font-black text-white underline">Купить клубный статус</span>
-    </p>
+    <div class="not-prose grid md:grid-cols-[minmax(0,1fr)_260px] gap-8 items-start my-6">
+      <div class="space-y-4 text-lg leading-relaxed text-slate-700">
+<p>Меня зовут Матвей Харитонов. Я прошёл курс по методике Super Jump и освоил восемь базовых упражнений, а сегодня сам провожу курсы и сопровождаю участников клуба: проверяю, как они выполняют упражнения и как получается внедрять их в обычную жизнь.</p>
+<p>Для нас это семейное дело: моя мама, Татьяна Аркадьевна Харитонова, тоже занимается в Super Jump. Подробнее о ней — в разделе «Семейное дело» ниже.</p>
+<p>Мне важно, чтобы человек не просто прочитал о методике, а делал упражнения каждый день в хорошей компании. Поэтому у нас мини-группы, живое общение и обратная связь от тренера.</p>
+      </div>
+      <figure class="mx-auto w-full max-w-[260px]"><img src="/img/matvey-kharitonov.jpg" width="560" height="1003" alt="Матвей Харитонов, интеллект-тренер Super Jump" decoding="async" fetchpriority="high" class="w-full h-auto rounded-3xl border border-slate-200 shadow-lg"></figure>
+    </div>
+    <div class="prose prose-lg prose-slate max-w-none prose-a:text-blue-600">
+<h2>Семейное дело</h2>
+    </div>
+    <div class="not-prose grid md:grid-cols-[minmax(0,1fr)_260px] gap-8 items-start my-6">
+      <div class="space-y-4 text-lg leading-relaxed text-slate-700">
+<p>Моя мама, Татьяна Аркадьевна Харитонова, 42 года проработала учителем математики в школе. С апреля 2025 года она тоже занимается в Super Jump.</p>
+<p>Татьяна Аркадьевна самостоятельно ведёт приём для своих клиентов, и к ней можно записаться. Чтобы договориться о встрече, напишите нам: способы связи есть на странице <a href="/kontakty/" class="text-blue-600 underline">«Контакты»</a>.</p>
+<p>Мы занимаемся вместе и поддерживаем друг друга: для нас Super Jump — это не только про личное развитие, но и про семью.</p>
+      </div>
+      <figure class="mx-auto w-full max-w-[260px]"><img src="/img/about/tatyana-kharitonova.webp" width="560" height="700" alt="Иллюстрация, созданная с помощью ИИ: Татьяна Аркадьевна Харитонова" loading="lazy" decoding="async" class="w-full h-auto rounded-3xl border border-slate-200 shadow-lg"><figcaption class="mt-2 text-xs text-slate-500 text-center">Татьяна Аркадьевна Харитонова. Иллюстрация создана с помощью ИИ</figcaption></figure>
+    </div>
+    <div class="prose prose-lg prose-slate max-w-none prose-a:text-blue-600">
+<h2>Чем мы занимаемся</h2>
+<ul>
+<li><strong>Курс по методике Super Jump.</strong> Онлайн, мини-группы по 10–12 человек, 10 дней по одному часу.</li>
+<li><strong>Интеллект-клуб онлайн.</strong> Сообщество единомышленников, поддержка и проверка упражнений.</li>
+<li><strong>Статьи и практики.</strong> Энергия, мозг и мышление, стресс, саморазвитие, отношения, лидерство, смысл и философия, сон.</li>
+<li><strong>GO SMILE и смехо-практика.</strong> Инструкции по установке трекера улыбок: <a href="/blogs/blog/go-smile-ustanovka-na-android/">для Android</a> и <a href="/blogs/blog/go-smile-ustanovka-na-iphone/">для iPhone</a>. Бесплатная смехо-практика: мини-лекция и пробное занятие, для ссылки напишите слово «СМЕХ» <a href="https://t.me/Ladaria7529" target="_blank" rel="noopener">в Telegram</a>.</li>
+</ul>
+    </div>
+    <div class="not-prose flex flex-wrap gap-3 my-6">
+      <a href="/super-jump/kak-prohodit-kurs/" class="inline-block rounded-xl border-2 border-blue-600 px-5 py-3 text-sm font-black uppercase tracking-wider text-blue-600 hover:bg-blue-600 hover:text-white transition-colors">Как проходит курс</a>
+      <a href="/super-jump/intellekt-klub/" class="inline-block rounded-xl border-2 border-blue-600 px-5 py-3 text-sm font-black uppercase tracking-wider text-blue-600 hover:bg-blue-600 hover:text-white transition-colors">Об Интеллект-клубе</a>
+      <a href="/blogs/blog/" class="inline-block rounded-xl border-2 border-blue-600 px-5 py-3 text-sm font-black uppercase tracking-wider text-blue-600 hover:bg-blue-600 hover:text-white transition-colors">Читать блог</a>
+      <a href="/kontakty/" class="inline-block rounded-xl border-2 border-blue-600 px-5 py-3 text-sm font-black uppercase tracking-wider text-blue-600 hover:bg-blue-600 hover:text-white transition-colors">Контакты</a>
+    </div>
+    <div class="prose prose-lg prose-slate max-w-none prose-a:text-blue-600">
+<h2>Мой путь в Super Jump и документы</h2>
+    </div>
+    <div class="not-prose grid md:grid-cols-[minmax(0,1fr)_260px] gap-8 items-start my-6">
+      <div class="space-y-4 text-lg leading-relaxed text-slate-700">
+<p>Мой путь в Super Jump — а вместе с ним и история моих документов и сертификатов — начался 20 марта 2023 года. Пройдя курс, я не стал останавливаться и уже 12 апреля 2023 года приобрёл лицензию START интеллект-тренера — свою первую, «студенческую» ступень. Мне было важно не просто получить знания, а продолжить собственную трансформацию.</p>
+<p>Мне близка древняя мысль, которую традиционно связывают с Сократом: «Познай себя — и ты познаешь весь мир». Её современное звучание — «Улучшая себя, мы улучшаем мир». Строго говоря, в таком виде этих слов нет в античных текстах, это более поздний парафраз, но смысл мне близок и сегодня.</p>
+<p>Эта идея перекликается со словами римского императора и философа Марка Аврелия, сказанными сквозь тысячи лет. В его труде «К самому себе» (Книга VII, фрагмент 3; академический перевод А. К. Гаврилова) есть точная мысль: «…каждый стоит столько, сколько стоит то, о чём он хлопочет».</p>
+<p>Именно в Super Jump я нашёл дело, которое по-настоящему зажгло моё сердце. Я верю, что в каждом человеке есть солнце, нужно только дать ему светить. Сегодня моя главная забота — развиваться самому и помогать другим людям раскрывать их внутреннюю силу, энергию и осознанность.</p>
+      </div>
+      <figure class="mx-auto w-full max-w-[260px]"><img src="/img/matvey-kharitonov-2.jpg" width="560" height="1003" alt="Матвей Харитонов" loading="lazy" decoding="async" class="w-full h-auto rounded-3xl border border-slate-200 shadow-lg"></figure>
+    </div>
+    <div class="prose prose-lg prose-slate max-w-none prose-a:text-blue-600">
+<p>Ниже — документы Всемирной ассоциации интеллект-тренеров Super Jump, которые подтверждают основные этапы этого пути. Это сертификаты и дипломы частной ассоциации, а не государственные документы об образовании.</p>
+<ul>
+<li><strong>20.03.2023</strong> — начало пути в Super Jump: курс по методике и восемь базовых упражнений.</li>
+<li><strong>12.04.2023</strong> — первая лицензия «START Интеллект-тренер».</li>
+<li><strong>02.04.2024</strong> — присвоен статус «MASTER Интеллект-тренер»; по правилам ассоциации он даёт право проводить курсы по методике Super Jump.</li>
+<li><strong>21.10.2024</strong> — присвоен первый ранг SJ.</li>
+<li>Также у меня есть коричневый интеллектуальный пояс SJ, знак «Первое поколение интеллект-тренеров Super Jump» и сертификат «Личное окружение лидеров-пассионариев Владимира Довганя» (внутренняя награда ассоциации, скан ниже).</li>
+</ul>
+        </div>
+        <div class="not-prose grid sm:grid-cols-2 gap-5 my-8"><figure class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <a href="/img/about/diplom-kursa.webp" target="_blank" rel="noopener"><img src="/img/about/diplom-kursa.webp" width="778" height="1100" alt="Диплом о прохождении интеллект-тренировок по методике Super Jump и освоении восьми базовых упражнений, Харитонов Матвей" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"></a>
+        <figcaption class="mt-3 text-sm text-slate-600 leading-snug">Диплом о прохождении интеллект-тренировок по методике Super Jump и освоении 8 базовых упражнений</figcaption>
+      </figure><figure class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <a href="/img/about/master-status.webp" target="_blank" rel="noopener"><img src="/img/about/master-status.webp" width="1100" height="778" alt="Сертификат Всемирной ассоциации интеллект-тренеров Super Jump о присвоении статуса «MASTER Интеллект-тренер», Харитонов Матвей, 02.04.2024" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"></a>
+        <figcaption class="mt-3 text-sm text-slate-600 leading-snug">Сертификат о присвоении статуса «MASTER Интеллект-тренер», 02.04.2024</figcaption>
+      </figure><figure class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <a href="/img/about/pervyj-rang.webp" target="_blank" rel="noopener"><img src="/img/about/pervyj-rang.webp" width="1100" height="778" alt="Сертификат о присвоении первого ранга Super Jump, Харитонов Матвей, 21.10.2024" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"></a>
+        <figcaption class="mt-3 text-sm text-slate-600 leading-snug">Сертификат о присвоении первого ранга SJ, 21.10.2024</figcaption>
+      </figure><figure class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <a href="/img/about/korichnevyj-poyas.webp" target="_blank" rel="noopener"><img src="/img/about/korichnevyj-poyas.webp" width="1100" height="778" alt="Сертификат «Коричневый интеллектуальный пояс SJ», Харитонов Матвей" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"></a>
+        <figcaption class="mt-3 text-sm text-slate-600 leading-snug">Сертификат «Коричневый интеллектуальный пояс SJ»</figcaption>
+      </figure><figure class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <a href="/img/about/pervoe-pokolenie.webp" target="_blank" rel="noopener"><img src="/img/about/pervoe-pokolenie.webp" width="1100" height="778" alt="Знак «Первое поколение интеллект-тренеров Super Jump»" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"></a>
+        <figcaption class="mt-3 text-sm text-slate-600 leading-snug">Знак «Первое поколение интеллект-тренеров Super Jump»</figcaption>
+      </figure><figure class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <a href="/img/about/lichnoe-okruzhenie-dovgan.webp" target="_blank" rel="noopener"><img src="/img/about/lichnoe-okruzhenie-dovgan.webp" width="1100" height="777" alt="Сертификат «Личное окружение лидеров-пассионариев Владимира Довганя», Всемирная ассоциация интеллект-тренеров Super Jump, Харитонов Матвей" loading="lazy" decoding="async" class="w-full h-auto rounded-xl"></a>
+        <figcaption class="mt-3 text-sm text-slate-600 leading-snug">Сертификат «Личное окружение лидеров-пассионариев Владимира Довганя»</figcaption>
+      </figure></div>
+        <div class="prose prose-lg prose-slate max-w-none prose-a:text-blue-600">
+<h2>Как мы работаем</h2>
+<ul>
+<li><strong>Без обещаний результата и дохода.</strong> Мы описываем методику и свой опыт; результат у каждого человека свой.</li>
+<li><strong>Super Jump не медицина.</strong> Интеллект-тренер не лечит. При затяжной тревоге или подавленности нужен врач или психолог.</li>
+<li><strong>Прозрачность.</strong> Ссылки на продукты Super Jump и GO SMILE партнёрские (реферальные): мы можем получать вознаграждение. Мы всегда отмечаем это на страницах.</li>
+<li><strong>Это не официальный сайт ассоциации.</strong> Сайт ведёт участник ассоциации Super Jump; официальные условия смотрите в личном кабинете Super Jump.</li>
+</ul>
+
+<h2>Частые вопросы</h2>
+        </div>
+        <div class="faq text-slate-700 leading-relaxed"><details class="group border-b border-slate-200 py-4"><summary class="cursor-pointer font-bold text-lg">Кто ведёт Интеллект-клуб онлайн Super Jump?</summary><p class="mt-2">Клуб ведёт Матвей Харитонов, интеллект-тренер Super Jump (статус MASTER, 02.04.2024). Его мама, Татьяна Аркадьевна Харитонова, учитель математики со стажем 42 года работы в школе, тоже занимается в Super Jump с апреля 2025 года и самостоятельно ведёт приём для своих клиентов. Мы из Месягутово, Дуванский район, Республика Башкортостан, работаем онлайн.</p></details><details class="group border-b border-slate-200 py-4"><summary class="cursor-pointer font-bold text-lg">Это официальный сайт Super Jump?</summary><p class="mt-2">Нет. Сайт ведёт участник Всемирной ассоциации интеллект-тренеров Super Jump. Официальные материалы и условия смотрите в личном кабинете Super Jump и у ассоциации.</p></details><details class="group border-b border-slate-200 py-4"><summary class="cursor-pointer font-bold text-lg">Заменяет ли методика врача или психолога?</summary><p class="mt-2">Нет. Интеллект-тренер не лечит. Если тревога или подавленность держатся долго и мешают жить, обратитесь к врачу или психологу.</p></details><details class="group border-b border-slate-200 py-4"><summary class="cursor-pointer font-bold text-lg">Как записаться на курс или вступить в клуб?</summary><p class="mt-2">Подробности о формате и условиях — на страницах «Как проходит курс» и «Интеллект-клуб». Если остались вопросы, напишите нам: контакты есть на странице «Контакты».</p></details></div>
+        <div class="prose prose-lg prose-slate max-w-none prose-a:text-blue-600">
+<h2>Как с нами связаться</h2>
+<p>Почта, телефон и данные владельца сайта — на странице <a href="/kontakty/">«Контакты»</a>. Короткие видео о методике Super Jump есть в <a href="https://cp.puzzlebot.top/LbldJjCbn7WEBU" target="_blank" rel="noopener">Telegram-боте</a>.</p>
+        </div>
+        <div class="mt-16 bg-blue-600 rounded-[40px] p-10 md:p-16 text-center text-white shadow-2xl shadow-blue-200">
+    <h3 class="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tight">УЗНАТЬ О КУРСЕ</h3>
+    <a href="/super-jump/kak-prohodit-kurs/" class="inline-block bg-white text-blue-600 font-black text-xl py-6 px-12 rounded-2xl hover:bg-slate-100 transition-all transform hover:scale-105 shadow-xl uppercase tracking-widest">КАК ПРОХОДИТ КУРС</a>
+    <p class="mt-6 text-blue-100 font-medium">Онлайн, мини-группы 10–12 человек, 10 дней по одному часу</p>
 </div>
+    </article>
 </main>
 <footer class="bg-slate-900 text-slate-400 mt-24">
     <div class="max-w-6xl mx-auto px-5 py-14 grid gap-10 md:grid-cols-4 text-sm">
@@ -122,10 +323,12 @@
         <div><div class="font-black text-white mb-3">Темы</div><ul class="space-y-2"><li><a href="/energiya/" class="hover:text-white">Энергия</a></li><li><a href="/mozg-i-myshlenie/" class="hover:text-white">Мозг и мышление</a></li><li><a href="/stress-i-emotsii/" class="hover:text-white">Стресс и эмоциональное состояние</a></li><li><a href="/samorazvitie/" class="hover:text-white">Саморазвитие</a></li><li><a href="/otnosheniya/" class="hover:text-white">Отношения</a></li><li><a href="/liderstvo/" class="hover:text-white">Лидерство</a></li><li><a href="/smysl-i-filosofiya/" class="hover:text-white">Смысл и философия</a></li><li><a href="/son/" class="hover:text-white">Сон</a></li></ul></div>
         <div><div class="font-black text-white mb-3">Информация</div><ul class="space-y-2">
             <li><a href="/blogs/blog/" class="hover:text-white">Блог</a></li>
-            <li><a href="/o-nas/" class="hover:text-white">О нас</a></li>
+            <li><a href="/page/about-us/" class="hover:text-white">О нас</a></li>
             <li><a href="/kontakty/" class="hover:text-white">Контакты</a></li>
             <li><a href="/politika/" class="hover:text-white">Политика конфиденциальности</a></li>
-            <li><a href="/oferta/" class="hover:text-white">Публичная оферта</a></li></ul></div>
+            <li><a href="/soglasie/" class="hover:text-white">Согласие на обработку данных</a></li>
+            <li><a href="/oferta/" class="hover:text-white">Публичная оферта</a></li>
+            <li><a href="#" id="sj-cookie-settings" class="hover:text-white">Настройки cookie</a></li></ul></div>
     </div>
     <div class="border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-5 py-6 text-xs text-slate-500">
@@ -133,5 +336,29 @@
         </div>
     </div>
 </footer>
+<div id="sj-consent" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:60" class="p-3 md:p-5">
+    <div class="max-w-3xl mx-auto bg-white border border-slate-200 shadow-2xl rounded-3xl p-5 md:p-6 text-sm text-slate-700">
+        <p class="mb-4">Мы используем Яндекс.Метрику и Google Analytics (cookie, IP-адрес и данные о действиях на сайте), чтобы понимать, какие материалы полезны. Без вашего согласия счётчики не загружаются. Подробнее: <a href="/politika/" class="text-blue-600 underline">Политика</a> и <a href="/soglasie/" class="text-blue-600 underline">Согласие</a>.</p>
+        <div class="flex flex-wrap gap-3">
+            <button type="button" id="sj-consent-yes" class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl hover:bg-blue-700">Принять</button>
+            <button type="button" id="sj-consent-no" class="border border-slate-300 font-bold px-6 py-3 rounded-xl hover:border-slate-500">Отклонить</button>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var K = 'sj_consent_analytics', box = document.getElementById('sj-consent');
+    function get() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+    function set(v) { try { localStorage.setItem(K, v); } catch (e) {} }
+    if (!get()) box.hidden = false;
+    document.getElementById('sj-consent-yes').onclick = function () { set('yes'); box.hidden = true; if (window.sjLoadAnalytics) window.sjLoadAnalytics(); };
+    document.getElementById('sj-consent-no').onclick = function () { set('no'); box.hidden = true; };
+    document.getElementById('sj-cookie-settings').onclick = function (e) {
+        e.preventDefault();
+        try { localStorage.removeItem(K); } catch (er) {}
+        box.hidden = false;
+    };
+})();
+</script>
 </body>
 </html>
